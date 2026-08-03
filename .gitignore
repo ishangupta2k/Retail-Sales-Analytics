@@ -7,10 +7,10 @@ raw_data/
 
 # Local/private working files
 sanitize/
-private-docs/
 
-# Power BI working files
-powerbi/*.pbix.bak
+# Local Power BI working files
+*.pbix
+*.pbix.bak
 *.pbids
 *.pbiviz
 

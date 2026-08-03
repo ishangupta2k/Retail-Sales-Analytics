@@ -28,17 +28,27 @@ FROM sales
 GROUP BY date
 ORDER BY date;
 
--- Low or negative inventory
+-- Negative inventory exceptions
 SELECT
     scan_code,
     description,
     on_hand
 FROM inventory
-WHERE on_hand <= 0
+WHERE on_hand < 0
 ORDER BY on_hand ASC
 LIMIT 50;
 
--- Stockout risk: recent sellers with low inventory
+-- Low non-negative inventory
+SELECT
+    scan_code,
+    description,
+    on_hand
+FROM inventory
+WHERE on_hand BETWEEN 0 AND 5
+ORDER BY on_hand ASC, scan_code
+LIMIT 50;
+
+-- Stockout risk: recent sellers with low non-negative inventory
 SELECT
     i.scan_code,
     i.description,
@@ -47,7 +57,7 @@ SELECT
     ROUND(SUM(s.revenue), 2) AS recent_revenue
 FROM inventory i
 JOIN sales s ON s.scan_code = i.scan_code
-WHERE i.on_hand <= 5
+WHERE i.on_hand BETWEEN 0 AND 5
 GROUP BY i.scan_code, i.description, i.on_hand
 HAVING SUM(s.units_sold) > 0
 ORDER BY i.on_hand ASC, recent_units_sold DESC

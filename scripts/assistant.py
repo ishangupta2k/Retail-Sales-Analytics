@@ -76,7 +76,7 @@ def stockout_risk(limit=5):
             ROUND(SUM(s.revenue), 2) AS recent_revenue
         FROM inventory i
         JOIN sales s ON s.scan_code = i.scan_code
-        WHERE i.on_hand <= 5
+        WHERE i.on_hand BETWEEN 0 AND 5
         GROUP BY i.scan_code, i.description, i.on_hand
         HAVING SUM(s.units_sold) > 0
         ORDER BY i.on_hand ASC, recent_units_sold DESC

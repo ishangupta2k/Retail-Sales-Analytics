@@ -29,10 +29,10 @@ One row represents one item in the inventory snapshot dated `2026-06-23`.
 | `date` | Inventory snapshot date. | All rows currently use `2026-06-23`. |
 | `scan_code` | Sanitized item identifier. | Use this to join inventory to sales. Keep it as text because leading zeros matter. |
 | `description` | Item name or label. | May not exactly match the sales description for the same scan code. |
-| `beg_inv` | Beginning inventory count. | Negative values exist and should be treated as exceptions to investigate. |
+| `beg_inv` | Beginning inventory count. | Negative values exist and are treated as exceptions to investigate. |
 | `received` | Units received during the inventory period. | Useful for checking whether low stock was replenished. |
 | `sold` | Units sold according to the inventory export. | This is from the inventory snapshot/export, not necessarily the same aggregation as `sales.csv`. |
-| `on_hand` | Current inventory count. | Negative and low values are useful for stockout-risk analysis. |
+| `on_hand` | Current inventory count. | Low non-negative values support stockout-risk analysis; negative values are operational exceptions. |
 | `over_short` | Difference between expected and actual inventory. | Large positive or negative values are inventory-control exceptions. |
 
 ## Business Questions This Data Can Answer
@@ -40,11 +40,11 @@ One row represents one item in the inventory snapshot dated `2026-06-23`.
 - Which departments generated the most revenue?
 - Which items sold the most units?
 - How did daily revenue and units sold trend over the sales period?
-- Which items have negative or very low on-hand inventory?
+- Which items have negative inventory exceptions or very low non-negative on-hand inventory?
 - Which selling items are missing from the inventory snapshot?
 - Which items look overstocked because inventory is high but recent sales are low?
 - Which items have large over/short inventory exceptions?
-- Which departments or items should a store manager review first?
+- Which departments or items require the first manager review?
 
 ## Business Questions This Data Cannot Answer
 
@@ -61,11 +61,11 @@ One row represents one item in the inventory snapshot dated `2026-06-23`.
 - `scan_code` is the safest join key between files.
 - There are currently 32 scan codes in sales that are not in inventory.
 - There are currently 12,357 scan codes in inventory that are not in sales.
-- Do not join on `description`; names can vary for the same item.
+- Joins use `scan_code`, not `description`, because names can vary for the same item.
 
 ## Data Quality Notes
 
 - Treat `scan_code` as text, not a number.
-- Blank departments should be labeled as `Uncategorized` in reports or explicitly filtered.
+- Blank departments are labeled as `Uncategorized` in reports or explicitly filtered.
 - Negative inventory and large `over_short` values are not cleanup errors by default. They are operational exceptions worth analyzing.
-- Revenue is useful for ranked and directional analysis, but the sanitized scale means it should not be presented as audited financial truth.
+- Revenue is useful for ranked and directional analysis, but the sanitized scale means it is not presented as audited financial truth.

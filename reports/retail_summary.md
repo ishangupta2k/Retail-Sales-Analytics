@@ -11,7 +11,9 @@ This report is a dashboard-style summary built from `data/retail.db`.
 | Sales days | `35` |
 | Sold scan codes | `2,119` |
 | Inventory items | `14,444` |
-| Low or negative inventory items | `12,883` |
+| Low non-negative inventory items | `12,016` |
+| Negative inventory exception items | `1,375` |
+| Stockout-risk items excluding negative inventory | `259` |
 | Over/short exceptions `>= 10` units | `1,328` |
 | Sold scan codes missing from inventory | `32` |
 
@@ -29,17 +31,18 @@ Views:
 
 ### Inventory Risk
 
-Purpose: show where operations should investigate stock and count issues.
+Purpose: highlight stock and count issues for operational review.
 
 Views:
 
-- Low or negative inventory
+- Low non-negative inventory
+- Negative inventory exceptions
 - Stockout-risk items
 - Inventory over/short exceptions
 
 ### Master Data Gaps
 
-Purpose: show where sales and inventory files do not line up.
+Purpose: highlight mismatched sales and inventory records.
 
 Views:
 
@@ -51,7 +54,7 @@ Views:
 - `BEER & WINE` is the highest-revenue department in the current sales file.
 - `2026-05-21` is the highest-revenue sales date in the current data.
 - There are `32` sold scan codes missing from the inventory snapshot.
-- Low or negative inventory is widespread in the snapshot, so inventory exception analysis should be treated as an operational review, not automatic cleanup.
+- Low non-negative inventory is widespread in the snapshot, while negative inventory is reviewed separately as an operational exception.
 
 ## Source Queries
 
@@ -75,3 +78,11 @@ Built from `data/sales.csv`, with `scan_code` loaded as text so leading zeros ar
 
 - Bar chart: revenue by department (sorted descending, uncategorized/blank department excluded — Tableau labels it `Null`)
 - Line chart: daily sales trend
+
+## Power BI Report Screenshots
+
+The browser-built Power BI Service report uses the same sanitized CSV files and includes:
+
+- `assets/screenshots/powerbi-executive-summary.png`
+- `assets/screenshots/powerbi-inventory-risk.png`
+- `assets/screenshots/powerbi-validation.png`
