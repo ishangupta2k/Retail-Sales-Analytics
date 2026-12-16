@@ -24,6 +24,16 @@ class AssistantEvaluation(unittest.TestCase):
         self.assertIn("BEER & WINE", answer)
         self.assertIn("34621.6", answer)
 
+    def test_top_departments_returns_department_totals(self):
+        answer = answer_question("What are the top departments by revenue?")
+        self.assertIn("Tool used: revenue_by_department", answer)
+        self.assertIn("department | total_revenue | total_units", answer)
+
+    def test_top_selling_items_returns_products(self):
+        answer = answer_question("What are the top selling items?")
+        self.assertIn("Tool used: top_selling_items", answer)
+        self.assertIn("scan_code", answer)
+
     def test_stockout_risk_uses_inventory_and_sales(self):
         answer = answer_question("What items are stockout risks?")
         self.assertIn("Tool used: stockout_risk", answer)

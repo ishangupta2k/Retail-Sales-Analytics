@@ -131,9 +131,11 @@ def choose_tool(question):
         return "stockout_risk"
     if "daily" in q or "trend" in q or "date" in q:
         return "daily_sales_trend"
+    if "department" in q:
+        return "revenue_by_department"
     if "top" in q or "best" in q or "selling item" in q or "items" in q:
         return "top_selling_items"
-    if "department" in q or "revenue" in q or "sales" in q:
+    if "revenue" in q or "sales" in q:
         return "revenue_by_department"
     return None
 
