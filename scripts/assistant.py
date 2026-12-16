@@ -10,7 +10,7 @@ DB_PATH = ROOT / "data" / "retail.db"
 def query(sql, params=()):
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
-    rows = [dict(row) for row in conn.execute(sql, params).fetchall()]
+    rows = [dict(row) for row in conn.execute(sql, params)]
     conn.close()
     return rows
 

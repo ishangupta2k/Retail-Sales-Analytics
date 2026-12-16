@@ -2,8 +2,6 @@
 raw_data/
 *.xlsx
 *.xls
-**/Inventory and Sales.xlsx
-**/Master List.xlsx
 
 # Local/private working files
 sanitize/
